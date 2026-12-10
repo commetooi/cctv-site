@@ -6,12 +6,14 @@
 <title>cctv.wwxx.uk</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #0d0d0d; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
-  svg { width: 100vw; height: 100vh; display: block; }
+  body { background: #0d0d0d; min-height: 100vh; }
+  svg { width: 100vw; height: auto; display: block; }
+  .player { display: flex; justify-content: center; padding: 28px 20px; }
+  audio { width: min(560px, 100%); }
 </style>
 </head>
 <body>
-<svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid meet" role="img" aria-label="五星红旗">
+<svg viewBox="0 0 30 20" role="img" aria-label="五星红旗">
   <rect width="30" height="20" fill="#de2910"/>
   <g fill="#ffde00">
     <polygon points="5.000,2.000 5.674,4.073 7.853,4.073 6.090,5.354 6.763,7.427 5.000,6.146 3.237,7.427 3.910,5.354 2.147,4.073 4.326,4.073"/>
@@ -21,5 +23,8 @@
     <polygon points="9.219,8.375 9.899,8.632 10.353,8.064 10.319,8.790 10.999,9.046 10.298,9.239 10.265,9.964 9.865,9.357 9.165,9.550 9.618,8.982"/>
   </g>
 </svg>
+<div class="player">
+  <audio controls preload="metadata" src="song.mp3"></audio>
+</div>
 </body>
 </html>
