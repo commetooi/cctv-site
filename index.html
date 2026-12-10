@@ -6,77 +6,20 @@
 <title>cctv.wwxx.uk</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: #0d0d0d;
-    color: #f2f2f2;
-    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 20px;
-  }
-  main { width: 100%; max-width: 720px; }
-  .zone { padding: 22px 4px; border-bottom: 1px solid #262626; }
-  .zone:last-child { border-bottom: none; }
-  .label { font-size: 15px; color: #9a9a9a; letter-spacing: 2px; margin-bottom: 6px; }
-  .label .abbr { color: #5f5f5f; letter-spacing: 1px; }
-  .time {
-    font-size: clamp(44px, 11vw, 76px);
-    font-weight: 200;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.05;
-  }
-  .time .sec { font-size: 0.45em; color: #8a8a8a; }
-  .date { font-size: 15px; color: #9a9a9a; margin-top: 6px; }
+  body { background: #0d0d0d; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+  svg { width: 100vw; height: 100vh; display: block; }
 </style>
 </head>
 <body>
-<main id="clock"></main>
-<script>
-  var zones = [
-    { name: "美东 · 纽约", tz: "America/New_York" },
-    { name: "美中 · 芝加哥", tz: "America/Chicago" },
-    { name: "山地 · 丹佛", tz: "America/Denver" },
-    { name: "太平洋 · 洛杉矶", tz: "America/Los_Angeles" },
-    { name: "北京", tz: "Asia/Shanghai" }
-  ];
-  var main = document.getElementById("clock");
-  var rows = zones.map(function (z) {
-    var div = document.createElement("div");
-    div.className = "zone";
-    div.innerHTML = '<div class="label">' + z.name + ' <span class="abbr"></span></div>' +
-      '<div class="time"></div><div class="date"></div>';
-    main.appendChild(div);
-    return {
-      tz: z.tz,
-      abbr: div.querySelector(".abbr"),
-      time: div.querySelector(".time"),
-      date: div.querySelector(".date")
-    };
-  });
-  function tick() {
-    var now = new Date();
-    rows.forEach(function (r) {
-      var parts = new Intl.DateTimeFormat("en-US", {
-        timeZone: r.tz, hour12: false,
-        hour: "2-digit", minute: "2-digit", second: "2-digit",
-        timeZoneName: "short"
-      }).formatToParts(now);
-      var get = function (t) {
-        var p = parts.find(function (x) { return x.type === t; });
-        return p ? p.value : "";
-      };
-      r.time.innerHTML = get("hour") + ":" + get("minute") +
-        '<span class="sec">:' + get("second") + "</span>";
-      r.abbr.textContent = get("timeZoneName");
-      r.date.textContent = new Intl.DateTimeFormat("zh-CN", {
-        timeZone: r.tz, year: "numeric", month: "long", day: "numeric", weekday: "long"
-      }).format(now);
-    });
-  }
-  tick();
-  setInterval(tick, 250);
-</script>
+<svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid meet" role="img" aria-label="五星红旗">
+  <rect width="30" height="20" fill="#de2910"/>
+  <g fill="#ffde00">
+    <polygon points="5.000,2.000 5.674,4.073 7.853,4.073 6.090,5.354 6.763,7.427 5.000,6.146 3.237,7.427 3.910,5.354 2.147,4.073 4.326,4.073"/>
+    <polygon points="9.143,2.514 9.620,1.966 9.246,1.343 9.914,1.628 10.391,1.080 10.328,1.803 10.996,2.088 10.288,2.251 10.224,2.975 9.851,2.352"/>
+    <polygon points="11.010,4.141 11.662,3.821 11.560,3.102 12.065,3.624 12.718,3.304 12.378,3.946 12.884,4.467 12.168,4.343 11.829,4.985 11.726,4.266"/>
+    <polygon points="11.038,6.725 11.765,6.699 11.964,6.001 12.213,6.683 12.939,6.657 12.367,7.105 12.616,7.787 12.014,7.382 11.442,7.830 11.641,7.131"/>
+    <polygon points="9.219,8.375 9.899,8.632 10.353,8.064 10.319,8.790 10.999,9.046 10.298,9.239 10.265,9.964 9.865,9.357 9.165,9.550 9.618,8.982"/>
+  </g>
+</svg>
 </body>
 </html>
