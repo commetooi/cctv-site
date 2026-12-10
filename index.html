@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cctv.wwxx.uk</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0d0d0d;
+    color: #f2f2f2;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  main { width: 100%; max-width: 720px; }
+  .zone { padding: 22px 4px; border-bottom: 1px solid #262626; }
+  .zone:last-child { border-bottom: none; }
+  .label { font-size: 15px; color: #9a9a9a; letter-spacing: 2px; margin-bottom: 6px; }
+  .label .abbr { color: #5f5f5f; letter-spacing: 1px; }
+  .time {
+    font-size: clamp(44px, 11vw, 76px);
+    font-weight: 200;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.05;
+  }
+  .time .sec { font-size: 0.45em; color: #8a8a8a; }
+  .date { font-size: 15px; color: #9a9a9a; margin-top: 6px; }
+</style>
+</head>
+<body>
+<main id="clock"></main>
+<script>
+  var zones = [
+    { name: "美东 · 纽约", tz: "America/New_York" },
+    { name: "美中 · 芝加哥", tz: "America/Chicago" },
+    { name: "山地 · 丹佛", tz: "America/Denver" },
+    { name: "太平洋 · 洛杉矶", tz: "America/Los_Angeles" },
+    { name: "北京", tz: "Asia/Shanghai" }
+  ];
+  var main = document.getElementById("clock");
+  var rows = zones.map(function (z) {
+    var div = document.createElement("div");
+    div.className = "zone";
+    div.innerHTML = '<div class="label">' + z.name + ' <span class="abbr"></span></div>' +
+      '<div class="time"></div><div class="date"></div>';
+    main.appendChild(div);
+    return {
+      tz: z.tz,
+      abbr: div.querySelector(".abbr"),
+      time: div.querySelector(".time"),
+      date: div.querySelector(".date")
+    };
+  });
+  function tick() {
+    var now = new Date();
+    rows.forEach(function (r) {
+      var parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: r.tz, hour12: false,
+        hour: "2-digit", minute: "2-digit", second: "2-digit",
+        timeZoneName: "short"
+      }).formatToParts(now);
+      var get = function (t) {
+        var p = parts.find(function (x) { return x.type === t; });
+        return p ? p.value : "";
+      };
+      r.time.innerHTML = get("hour") + ":" + get("minute") +
+        '<span class="sec">:' + get("second") + "</span>";
+      r.abbr.textContent = get("timeZoneName");
+      r.date.textContent = new Intl.DateTimeFormat("zh-CN", {
+        timeZone: r.tz, year: "numeric", month: "long", day: "numeric", weekday: "long"
+      }).format(now);
+    });
+  }
+  tick();
+  setInterval(tick, 250);
+</script>
+</body>
+</html>
